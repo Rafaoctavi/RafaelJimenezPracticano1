@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prototipo estático de CRM para inicio de sesión y registro de clientes.">
+    <meta name="keywords" content="CRM, Login, Registro, HTML5, CSS3">
+    <title>MiCRM - Sistema de Gestión de Clientes</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN POR ANCLAS -->
+    <nav class="main-nav">
+        <div class="nav-brand">MiCRM</div>
+        <ul class="nav-links">
+            <li><a href="#login">Iniciar Sesión</a></li>
+            <li><a href="#register">Registrar Cliente</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA PÁGINA ÚNICA -->
+    <main class="page-container">
+
+        <!-- SECCIÓN 1: INICIO DE SESIÓN -->
+        <section id="login" class="form-section">
+            <div class="form-card">
+                <header class="form-header">
+                    <h1>MiCRM</h1>
+                    <p>Bienvenido de nuevo, por favor ingresa tus datos</p>
+                </header>
+
+                <form action="#" method="POST" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo electrónico</label>
+                        <input type="email" id="login-email" name="email" required placeholder="ejemplo@correo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" name="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Recordarme</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Ingresar</button>
+                </form>
+
+                <footer class="form-footer">
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                    <a href="#register">¿No tienes cuenta? Regístrate</a>
+                </footer>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: REGISTRO DE CLIENTES -->
+        <section id="register" class="form-section">
+            <div class="form-card register-card">
+                <header class="form-header">
+                    <h1>Registro de Clientes</h1>
+                    <p>Completa el formulario para dar de alta un nuevo cliente</p>
+                </header> 
+
+                <form action="#" method="POST" class="auth-form register-grid">
+                    
+                    <!-- Nombre Completo -->
+                    <div class="form-group">
+                        <label for="fullname">Nombre completo</label>
+                        <input type="text" id="fullname" name="fullname" required 
+                               pattern="[A-Za-záéíóúñÑ ]+" placeholder="Ej. Rafael Jimenez">
+                    </div>
+
+                    <!-- Cédula -->
+                    <div class="form-group">
+                        <label for="cedula">Cédula</label>
+                        <input type="tel" id="cedula" name="cedula" required 
+                               pattern="[0-9]{8,10}" placeholder="Ej. 31025775">
+                    </div>
+
+                    <!-- Correo Electrónico -->
+                    <div class="form-group">
+                        <label for="register-email">Correo electrónico</label>
+                        <input type="email" id="register-email" name="email" required placeholder="correo@ejemplo.com">
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" required 
+                               pattern="[0-9]{11}" placeholder="Ej. 04145069536">
+                    </div>
+
+                    <!-- Sector / Industria -->
+                    <div class="form-group">
+                        <label for="industry">Sector / Industria</label>
+                        <select id="industry" name="industry" required>
+                            <option value="" disabled selected>Selecciona un sector</option>
+                            <option value="tecnologia">Tecnología</option>
+                            <option value="comercio">Comercio</option>
+                            <option value="salud">Salud</option>
+                            <option value="educacion">Educación</option>
+                        </select>
+                    </div>
+
+                    <!-- Tipo de Cliente -->
+                    <div class="form-group radio-container">
+                        <label>Tipo de cliente:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="client_type" value="natural" checked> Natural</label>
+                            <label><input type="radio" name="client_type" value="juridico"> Jurídico</label>
+                        </div>
+                    </div>
+
+                    <!-- Dirección  -->
+                    <div class="form-group full-width">
+                        <label for="address">Dirección (Opcional)</label>
+                        <textarea id="address" name="address" rows="2" placeholder="Dirección fiscal o de habitación"></textarea>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn-primary">Registrar Cliente</button>
+                    </div>
+                </form>
+
+                <footer class="form-footer">
+                    <a href="#login">¿Ya tienes cuenta? Inicia sesión</a>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
